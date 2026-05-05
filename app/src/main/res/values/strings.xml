@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">RecycerViewDemoAndTesting</string>
+    <string name="title_activity_compose_uitesting_demo">ComposeUITestingDemo</string>
 </resources>

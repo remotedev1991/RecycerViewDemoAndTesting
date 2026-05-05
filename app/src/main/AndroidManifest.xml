@@ -12,6 +12,17 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.RecycerViewDemoAndTesting">
         <activity
+            android:name=".ComposeUITestingDemo"
+            android:exported="true"
+            android:label="@string/title_activity_compose_uitesting_demo"
+            android:theme="@style/Theme.RecycerViewDemoAndTesting">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
             android:name=".ListActivity"
             android:exported="true">
             <intent-filter>

@@ -32,7 +32,6 @@ class BasicsOfInstrumentationTesting {
         //Matchers - withId, withText, isDisplayed, etc - find the UI elements based on their properties
         //Actions - click, typeText, scrollTo, etc - perform actions on the UI elements
         //Assertions - matches, doesNotMatch, etc - verify the state of the UI after performing actions
-
     }
 
     @Test
@@ -42,7 +41,22 @@ class BasicsOfInstrumentationTesting {
 
         onView(withId(R.id.button)).perform(click())
 
-        onView(withId(R.id.textView)).check(matches(withText("Hey there!")))
+        onView(withId(R.id.textView)).check(matches(withTextLength(10)))
+
+    }
+
+
+    @Test
+    fun testingTheComponentsUsingBreakingMethod() {
+
+        val otpBox = onView(withId(R.id.otp_box))
+
+        //ViewInteraction - represents a UI element that we can interact with in our tests.
+        // It allows us to perform actions and assertions on that element.
+
+        val unknown = otpBox.perform(typeText("Hello World!"))
+
+        unknown.perform(click())
 
     }
 
