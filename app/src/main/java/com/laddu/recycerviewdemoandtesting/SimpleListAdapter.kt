@@ -1,6 +1,7 @@
 package com.laddu.recycerviewdemoandtesting
 
 import android.view.View
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 
 class SimpleListAdapter(private val list: List<String>) :
@@ -26,6 +27,13 @@ class SimpleListAdapter(private val list: List<String>) :
 
     override fun onBindViewHolder(holder: SimpleViewHolder, position: Int) {
         val textView = holder.itemView.findViewById<android.widget.TextView>(android.R.id.text1)
+
+        if (position == 50) {
+            holder.itemView.background = ContextCompat.getDrawable(holder.itemView.context, android.R.color.holo_blue_light)
+        } else {
+            holder.itemView.background = ContextCompat.getDrawable(holder.itemView.context, android.R.color.transparent)
+        }
+
         textView.text = list[position]
     }
 
