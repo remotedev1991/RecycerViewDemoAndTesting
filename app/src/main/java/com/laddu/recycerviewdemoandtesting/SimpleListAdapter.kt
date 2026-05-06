@@ -28,6 +28,11 @@ class SimpleListAdapter(private val list: List<String>) :
     override fun onBindViewHolder(holder: SimpleViewHolder, position: Int) {
         val textView = holder.itemView.findViewById<android.widget.TextView>(android.R.id.text1)
 
+        holder.itemView.setOnClickListener {
+            holder.itemView.background = ContextCompat.getDrawable(holder.itemView.context, android.R.color.holo_blue_light)
+            notifyDataSetChanged()
+        }
+
         if (position == 50) {
             holder.itemView.background = ContextCompat.getDrawable(holder.itemView.context, android.R.color.holo_blue_light)
         } else {
